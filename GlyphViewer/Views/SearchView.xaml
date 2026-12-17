@@ -2,7 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodel="clr-namespace:GlyphViewer.ViewModels"
-             xmlns:text="clr-namespace:GlyphViewer.Text"
+             xmlns:text="clr-namespace:CodeCadence.Typography.Text;assembly=CodeCadence.Typography"
              xmlns:controls="clr-namespace:GlyphViewer.Controls"
              xmlns:res="clr-namespace:GlyphViewer.Resources"
              x:Class="GlyphViewer.Views.SearchView"
@@ -34,13 +34,14 @@
 
         <DataTemplate x:Key="GlyphItemTemplate" x:DataType="text:Glyph">
             <Grid ColumnDefinitions="Auto, Auto, *"
+                  ColumnSpacing="5"
                   Style="{StaticResource SearchItemStyle}">
                 <controls:SkLabel Text="{Binding Text}"
-                          FontFamily="{Binding FontFamily}"
-                          FontSize="25"
-                          TextColor="{AppThemeBinding Light={StaticResource PrimaryDarkText}, Dark=WhiteSmoke}"
-                          Grid.Column="0"
-                          />
+                                  FamilyName="{Binding FamilyName}"
+                                  FontSize="25"
+                                  TextColor="{AppThemeBinding Light={StaticResource PrimaryDarkText}, Dark=WhiteSmoke}"
+                                  Grid.Column="0"
+                                  />
                 <Label Style="{StaticResource SearchLabelStyle}" 
                        Text="{Binding Code}"
                        Grid.Column="1"
@@ -48,7 +49,6 @@
                 
                 <Label Style="{StaticResource SearchLabelStyle}" 
                        Text="{Binding Name}"
-                       Margin="10,0,0,0"
                        Grid.Column="2"
                        />
             </Grid>

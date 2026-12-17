@@ -143,6 +143,50 @@ internal class SkLabel : SKCanvasView
 
     #endregion FontFamily
 
+    #region FamilyName
+
+    /// <summary>
+    /// Gets or sets the <see cref="Text"/> font size.
+    /// </summary>
+    public string FamilyName
+    {
+        get => GetValue(FamilyNameProperty) as string;
+        set => SetValue(FamilyNameProperty, value);
+    }
+
+    /// <summary>
+    /// Provides a <see cref="BindableProperty"/> for the <see cref="FamilyName"/> property.
+    /// </summary>
+    public static readonly BindableProperty FamilyNameProperty = BindableProperty.Create
+    (
+        nameof(FamilyName),
+        typeof(string),
+        typeof(SkLabel),
+        string.Empty,
+        BindingMode.OneWay,
+        coerceValue: (bindable, value) =>
+        {
+            if (value is not string familyName)
+            {
+                value = DefaultFontFamily.Name;
+            }
+            return value;
+        },
+        propertyChanged: (bindable, oldValue, newValue) =>
+        {
+            if (bindable is SkLabel label)
+            {
+                FontFamily fontFamily = FontFamily.CreateInstance((string)newValue);
+                if (fontFamily is not null)
+                {
+                    label.FontFamily = fontFamily;
+                }
+            }
+        }
+    );
+
+    #endregion FamilyName
+
     #region FontAttributes
 
     /// <summary>

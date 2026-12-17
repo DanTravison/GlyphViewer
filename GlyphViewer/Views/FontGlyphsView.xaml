@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodel="clr-namespace:GlyphViewer.ViewModels"
              xmlns:views="clr-namespace:GlyphViewer.Views"
-             xmlns:unicode="clr-namespace:GlyphViewer.Text.Unicode"
+             xmlns:unicode="clr-namespace:CodeCadence.Typography.Unicode;assembly=CodeCadence.Typography"
              xmlns:controls="clr-namespace:GlyphViewer.Controls"
              x:Class="GlyphViewer.Views.FontGlyphsView"
              x:DataType="viewmodel:FontGlyphsViewModel">
